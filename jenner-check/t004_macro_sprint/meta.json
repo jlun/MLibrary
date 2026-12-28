@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_macro_sprint",
+  "source_file": "proc/sprint.sas",
+  "source_blob_sha": "f22c9587324a3a3d5d7f950761a7dcdb3307f2e5",
+  "source_commit": "f61afe679ad98fa3bc24be8d112702f912102ad5",
+  "notes": "Their macro definition(s) copied verbatim into script.sas, followed by a small caller on inline sample data."
+}

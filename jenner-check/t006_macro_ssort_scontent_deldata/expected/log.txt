@@ -1,0 +1,66 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4
+5          %MACRO ssort(indata,index, other=);
+6              %IF %LENGTH(&other) ^= 0 %THEN %LET parameter = &other;
+7                  %ELSE %LET parameter= ;
+8
+9              PROC SORT DATA=&indata;
+10                 BY &index &parameter;
+11             RUN;
+12         %MEND ssort;
+13
+14         %MACRO scontent(indata);
+15             PROC CONTENTS DATA= &indata;
+16             run;
+17         %MEND scontent;
+18
+19         %MACRO deldata(libsrc, dataset);
+20             proc datasets nodetails nolist lib=&libsrc;
+21                 delete &dataset  ;
+22             run;
+23             quit;
+24         %MEND deldata;
+25         data work.pts;
+26             input id age;
+27             datalines;
+31         ;
+32         run;
+
+NOTE: The data set WORK.PTS has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         %ssort(work.pts, age, other=id);
+NOTE: There were 3 observations read from the data set WORK.PTS.
+NOTE: The data set WORK.PTS has 3 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34         proc print data=work.pts; run;
+
+NOTE: There were 3 observations read from the data set WORK.PTS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35         %scontent(work.pts);
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36         %deldata(work, pts);
+NOTE: Deleting WORK.PTS (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
