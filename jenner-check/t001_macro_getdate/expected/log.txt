@@ -1,0 +1,192 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          **********************************************************;
+5          * Program name :  GetDate
+6          *
+7          * Author : Michael Wu
+8          *
+9          * Date created :
+10         *
+11         * Study  : 001-001-001
+12         *          Core-function
+13         * Purpose : Determine the first and the last date.
+14         *
+15         * Template :
+16         *
+17         * Inputs :
+18         *
+19         * Outputs :
+20         *
+21         * Program completed : Yes/No
+22         *
+23         * Updated by : (Name) ??(Date):
+24         * (Modification and Reason)
+25         * <doc>
+26         * @param indata
+27         * @param outdata
+28         * @param group_index
+29         * @param eventdt
+30         * @param prefix
+31         * @param mincount
+32         * </doc>
+33         **********************************************************;
+34         %MACRO GetDate(indata, outdata, group_index, eventdt, prefix=, mincount=);
+35            %IF %LENGTH(&prefix) = 0 %THEN %DO;
+36                %LET prefix = dia ;
+37            %END;
+38            %IF %LENGTH(&mincount) = 0 %THEN %DO;
+39                %LET mincount = 1 ;
+40            %END;
+41
+42           PROC SORT data=&indata out=tmptable; by &group_index &eventdt; run;
+43           data tmptable2 ;
+44            set tmptable;
+45            by &group_index;
+46            if first.&group_index then do;
+47                &prefix.dtf = &eventdt;
+48                evf = 1;
+49                count = 1;
+50            end;
+51            else do;
+52                count + 1;
+53            end;
+54            if last.&group_index then do;
+55                &prefix.dtl = &eventdt;
+56                evl = 1;
+57                maxcount = count;
+58            end;
+59            data tmpf tmpl;
+60                set tmptable2;
+61                if evf = 1 then output tmpf;
+62                if evl = 1 then output tmpl;
+63            run;
+64            data tmpf2;
+65                set tmpf;
+66                keep &group_index &prefix.dtf ;
+67            run;
+68            data tmpl2;
+69                set tmpl;
+70                keep &group_index &prefix.dtl maxcount;
+71            run;
+72            proc sort data=tmpf2; by &group_index; run;
+73            proc sort data=tmpl2; by &group_index; run;
+74            data &outdata;
+75                merge tmpf2 tmpl2;
+76                by &group_index;
+77                if maxcount >= &mincount;
+78                &prefix = 1;
+79                &prefix.count = maxcount;
+80                format &prefix.dtf &prefix.dtl yymmdd10.;
+81                keep &group_index &prefix.dtf &prefix.dtl &prefix  &prefix.count ;
+82            run;
+83            proc sort data=&outdata ; by &group_index &prefix.dtf; run;
+84            /*proc print data=&outdata (obs=5); run; */
+85            proc delete data=tmptable tmptable2 tmpf tmpf2 tmpl tmpl2; run;
+86         %MEND GetDate;
+87
+88
+89         data visits;
+90             input id visitdt :yymmdd10.;
+91             format visitdt yymmdd10.;
+92             datalines;
+99         ;
+100        run;
+
+NOTE: The data set WORK.VISITS has 6 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+101        %GetDate(visits, firstlast, id, visitdt, prefix=dia, mincount=1);
+NOTE: There were 6 observations read from the data set WORK.VISITS.
+NOTE: The data set WORK.TMPTABLE has 6 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 6 observations read from the data set WORK.TMPTABLE.
+NOTE: The data set WORK.TMPTABLE2 has 6 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 6 observations read from the data set WORK.TMPTABLE2.
+NOTE: The data set WORK.TMPF has 3 observations and 8 variables.
+NOTE: The data set WORK.TMPL has 3 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set WORK.TMPF.
+NOTE: The data set WORK.TMPF2 has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set WORK.TMPL.
+NOTE: The data set WORK.TMPL2 has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 3 observations read from the data set WORK.TMPF2.
+NOTE: The data set WORK.TMPF2 has 3 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 3 observations read from the data set WORK.TMPL2.
+NOTE: The data set WORK.TMPL2 has 3 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set WORK.TMPF2.
+NOTE: There were 3 observations read from the data set WORK.TMPL2.
+NOTE: The data set WORK.FIRSTLAST has 3 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 3 observations read from the data set WORK.FIRSTLAST.
+NOTE: The data set WORK.FIRSTLAST has 3 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Deleting WORK.TMPTABLE (memtype=DATA).
+NOTE: Deleting WORK.TMPTABLE2 (memtype=DATA).
+NOTE: Deleting WORK.TMPF (memtype=DATA).
+NOTE: Deleting WORK.TMPF2 (memtype=DATA).
+NOTE: Deleting WORK.TMPL (memtype=DATA).
+NOTE: Deleting WORK.TMPL2 (memtype=DATA).
+NOTE: PROCEDURE DELETE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+102        proc print data=firstlast; run;
+
+NOTE: There were 3 observations read from the data set WORK.FIRSTLAST.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

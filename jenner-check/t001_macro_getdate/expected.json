@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-28T08:21:36.466759Z",
+  "_captured_run_id": "r_3c98040810354def8057dfe0256d890b",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.VISITS has 6 observations and 2 variables.",
+    "NOTE: DATA statement used (Total process time):",
+    "NOTE: There were 6 observations read from the data set WORK.VISITS.",
+    "NOTE: The data set WORK.TMPTABLE has 6 observations and 2 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

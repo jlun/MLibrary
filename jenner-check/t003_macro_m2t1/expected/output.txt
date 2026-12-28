@@ -1,0 +1,16 @@
+                                                   The Jenner System               08:21 Monday, December 28, 2026     1
+
+                                               Obs    id    name    score
+
+                                                1      1    Ann        .
+                                                2      2    Bob       80
+                                                3      3    Cy        90
+
+
+                                                   The Jenner System               08:21 Monday, December 28, 2026     2
+
+                                               Obs    id    name    score
+
+                                                1      2    Bob       80
+                                                2      3    Cy        90
+

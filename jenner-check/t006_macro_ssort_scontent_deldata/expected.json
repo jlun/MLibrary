@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-28T08:21:36.474239Z",
+  "_captured_run_id": "r_ee08dd55ce3f4b9782b533a56f7c6798",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.PTS has 3 observations and 2 variables.",
+    "NOTE: DATA statement used (Total process time):",
+    "NOTE: There were 3 observations read from the data set WORK.PTS.",
+    "NOTE: PROCEDURE SORT used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

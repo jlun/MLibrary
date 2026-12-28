@@ -1,0 +1,60 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          %MACRO s2t1(indata1, indata2, outdata, index, eventdt, prefix=dia);
+5              DATA &outdata;
+6                  SET &indata1  &indata2;
+7                  &prefix.dt = &eventdt;
+8                  &prefix = 1;
+9                  *keep id &prefix &prefix.dt;
+10             run;
+11             PROC SORT DATA=&outdata; by &index; RUN;
+12         %MEND s2t1;
+13
+14
+15         data a; input id n; datalines;
+19         ;
+20         run;
+
+NOTE: The data set WORK.A has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21         data b; input id n; datalines;
+23         ;
+24         run;
+
+NOTE: The data set WORK.B has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+25         %s2t1(a, b, ab, id, n, prefix=dia);
+
+NOTE: There were 3 observations read from the data set WORK.A.
+NOTE: There were 1 observations read from the data set WORK.B.
+NOTE: The data set WORK.AB has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 4 observations read from the data set WORK.AB.
+NOTE: The data set WORK.AB has 4 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         proc print data=ab; run;
+
+NOTE: There were 4 observations read from the data set WORK.AB.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

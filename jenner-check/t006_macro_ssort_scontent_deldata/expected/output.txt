@@ -1,0 +1,50 @@
+                                                   The Jenner System               08:21 Monday, December 28, 2026     1
+
+                                                    Obs    id    age
+
+                                                     1      1     25
+                                                     2      2     31
+                                                     3      3     40
+
+
+                                                   The Jenner System               08:21 Monday, December 28, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.PTS               Observations          3
+                         Member Type          DATA                   Variables             2
+                         Engine               PARQUET                Indexes               0
+                         Created              12/28/2026 08:21:26    Observation Length    16
+                         Last Modified        12/28/2026 08:21:26    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                YES
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+ Data Set Page Size  8192
+ Max Obs per Page    506
+ Filename            /tmp/work/r_ee08dd55ce3f4b9782b533a56f7c6798/work/660d7630-c3e1-44f2-879b-da59ee586ae2/pts.parquet
+ Release Created     1.5.150
+ Host Created        LINUX
+ Inode Number        2044354
+ Access Permission   rw-r--r--
+ File Size (bytes)   1805
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                              #    Variable    Type    Len
+
+                                              2    age         Num       8
+                                              1    id          Num       8
+
+
+                                                    Sort Information
+
+                                             Sortedby                age id
+                                             Validated               YES
+                                             Character Set           ASCII
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t007_macro_s2t1",
+  "source_file": "utility/s2t1.sas",
+  "source_blob_sha": "1920a517946909754887a75d3f9349ce5cccb878",
+  "source_commit": "f61afe679ad98fa3bc24be8d112702f912102ad5",
+  "notes": "Their macro definition(s) copied verbatim into script.sas, followed by a small caller on inline sample data."
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_macro_ssort_scontent_deldata",
+  "source_file": "utility/ssort.sas",
+  "source_blob_sha": "6de88e8769125fbacc464c840f0119e4d1e792c7",
+  "source_commit": "f61afe679ad98fa3bc24be8d112702f912102ad5",
+  "notes": "Their macro definition(s) copied verbatim into script.sas, followed by a small caller on inline sample data."
+}
